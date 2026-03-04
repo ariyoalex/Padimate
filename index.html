@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padimate - Nigeria's Support Network</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    
+    <!-- Google Fonts -->
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700..700&display=swap" rel="stylesheet">
+    
+    <style>
+
+        @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("Inter-Regular.woff2?v=3.13") format("woff2"),
+    url("Inter-Regular.woff?v=3.13") format("woff");
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("Inter-Medium.woff2?v=3.13") format("woff2"),
+    url("Inter-Medium.woff?v=3.13") format("woff");
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("Inter-SemiBold.woff2?v=3.13") format("woff2"),
+    url("Inter-SemiBold.woff?v=3.13") format("woff");
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("Inter-Bold.woff2?v=3.13") format("woff2"),
+    url("Inter-Bold.woff?v=3.13") format("woff");
+}
+
+        :root {
+            --primary-navy: #1e3a8a;
+            --primary-orange: #ff6b35;
+            --text-white: #ffffff;
+            --text-gray: #e5e7eb;
+            --bg-gradient-start: #1e3a8a;
+            --bg-gradient-end: #7c3aed;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-feature-settings: "salt";
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        .navbar {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-navy);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .desktop-nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2rem;
+        }
+        
+        .desktop-nav-links a {
+            color: var(--primary-navy);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .desktop-nav-links a:hover {
+            color: var(--primary-orange);
+        }
+        
+        .desktop-nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-orange);
+            transition: width 0.3s ease;
+        }
+        
+        .desktop-nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .user-section {
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fecaca;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .user-avatar:hover {
+            border-color: var(--primary-orange);
+            transform: scale(1.05);
+        }
+        
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 220px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .profile-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+        }
+        
+        .profile-header {
+            padding: 0 1rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-name {
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin: 0;
+        }
+        
+        .profile-email {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin: 0.25rem 0 0;
+        }
+        
+        .dropdown-menu-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .dropdown-menu-items li {
+            margin: 0;
+        }
+        
+        .dropdown-menu-items a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-menu-items a:hover {
+            background: #f8fafc;
+            color: var(--primary-navy);
+            padding-left: 1.25rem;
+        }
+        
+        .dropdown-menu-items .separator {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 0.5rem 0;
+        }
+        
+        .dropdown-menu-items .logout {
+            color: #ef4444;
+        }
+        
+        .dropdown-menu-items .logout:hover {
+            color: #dc2626;
+            background: #fef2f2;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            display: none;
+        }
+        
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--primary-navy);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            padding: 2rem;
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .mobile-menu-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-navy);
+        }
+        
+        .mobile-menu-items {
+            list-style: none;
+        }
+        
+        .mobile-menu-items li {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-menu-items a {
+            color: var(--primary-navy);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-items a:hover {
+            background: #f3f4f6;
+            transform: translateX(5px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #c2410c 100%);
+            min-height: calc(100vh - 72px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 150px;
+            height: 150px;
+            background: url('data:image/svg+xml,<svg width="150" height="150" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="25" height="25" rx="5" fill="%23ffffff" opacity="0.1"/><rect x="45" y="10" width="25" height="25" rx="5" fill="%23ffffff" opacity="0.15"/><rect x="80" y="10" width="25" height="25" rx="5" fill="%23ffffff" opacity="0.1"/><rect x="10" y="45" width="25" height="25" rx="5" fill="%23ffffff" opacity="0.15"/><rect x="45" y="45" width="25" height="25" rx="5" fill="%23ffffff" opacity="0.2"/><rect x="10" y="80" width="25" height="25" rx="5" fill="%23ffffff" opacity="0.1"/></svg>') no-repeat;
+        }
+        
+        .badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title .highlight {
+            color: var(--primary-orange);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-primary-custom:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-secondary-custom {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary-custom:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+        }
+        
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            opacity: 0.9;
+        }
+        
+        .feature-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-navy);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        
+        .email-signup-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .email-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 60px;
+            padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .email-input-wrapper:focus-within {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .email-icon {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.25rem;
+            margin-right: 0.75rem;
+        }
+        
+        .email-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 1rem;
+            padding: 0.5rem;
+        }
+        
+        .email-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-get-access {
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .btn-get-access:hover {
+            background: #ff5722;
+            transform: scale(1.05);
+        }
+        
+        .privacy-note {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+        
+        /* Enhanced Footer */
+        .footer-enhanced {
+            background: white;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .footer-brand {
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-navy);
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-tagline {
+            color: #64748b;
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+        
+        .footer-heading {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-menu li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-menu a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .footer-menu a:hover {
+            color: var(--primary-navy);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.25rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary-navy);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .copyright-text {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        .flag {
+            font-size: 1.25rem;
+        }
+        
+        .separator {
+            color: #cbd5e1;
+        }
+        
+        /* Footer Responsive */
+        @media (max-width: 768px) {
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .cta-subtitle {
+                font-size: 1rem;
+            }
+            
+            .email-input-wrapper {
+                flex-direction: column;
+                padding: 1rem;
+                border-radius: 20px;
+                gap: 0.75rem;
+            }
+            
+            .email-input {
+                width: 100%;
+                padding: 0.75rem;
+            }
+            
+            .btn-get-access {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .copyright-text {
+                justify-content: center;
+            }
+        }
+        
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 2rem 0;
+            border-top: 1px solid #e5e7eb;
+            display: none;
+        }
+        
+        /* Live Needs Section */
+        .live-needs-section {
+            padding: 5rem 0;
+            background: #f9fafb;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .need-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            height: 100%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .need-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .need-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        
+        .need-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .need-icon.medical {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+        
+        .need-icon.advice {
+            background: #dbeafe;
+            color: #3b82f6;
+        }
+        
+        .need-icon.empathy {
+            background: #d1fae5;
+            color: #10b981;
+        }
+        
+        .verified-badge {
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .active-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .empathy-badge {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .need-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .need-category {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .need-quote {
+            color: #475569;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+        }
+        
+        .progress-section {
+            margin-bottom: 1.25rem;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .amount-raised {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1.125rem;
+        }
+        
+        .percentage {
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .progress {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            height: 100%;
+            border-radius: 50px;
+            transition: width 0.3s ease;
+        }
+        
+        .goal-text {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin: 0;
+        }
+        
+        .need-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .need-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .need-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .replies {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        .join-thread {
+            color: #1e40af;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: all 0.3s ease;
+        }
+        
+        .join-thread:hover {
+            gap: 0.5rem;
+        }
+        
+        .support-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .support-count {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .btn-help-now {
+            width: 100%;
+            background: var(--primary-navy);
+            color: white;
+            padding: 0.875rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-help-now:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+        
+        .btn-send-hug {
+            width: 100%;
+            background: white;
+            color: #10b981;
+            padding: 0.875rem;
+            border-radius: 50px;
+            border: 2px solid #10b981;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-send-hug:hover {
+            background: #10b981;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-see-more {
+            color: var(--primary-navy);
+            font-weight: 600;
+            font-size: 1.125rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-see-more:hover {
+            gap: 0.75rem;
+        }
+        
+        /* Community Stats */
+        .community-stats {
+            background: var(--primary-navy);
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .stats-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-subtitle {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .section-title-alt {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1.2;
+        }
+        
+        .highlight-orange {
+            color: var(--primary-orange);
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 1rem auto 0;
+        }
+        
+        .step-card {
+            position: relative;
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-navy);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+        
+        .step-icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .step-icon-box.pink {
+            background: #fce7f3;
+            color: #ec4899;
+        }
+        
+        .step-icon-box.purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+        
+        .step-icon-box.green {
+            background: #d1fae5;
+            color: #10b981;
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .step-description {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        .cta-text {
+            color: #64748b;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-post-need {
+            background: var(--primary-navy);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+        }
+        
+        .btn-post-need:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        .badge-item {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-separator {
+            color: #cbd5e1;
+        }
+        
+        /* Data Safety */
+        .data-safety {
+            padding: 5rem 0;
+            background: #f9fafb;
+        }
+        
+        .safety-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .safety-description {
+            font-size: 1.125rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .safety-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .safety-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: #1e293b;
+            font-weight: 500;
+        }
+        
+        .testimonial-card {
+            position: relative;
+            background: linear-gradient(135deg, #e0e7ff 0%, #a7f3d0 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            min-height: 400px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+        
+        .testimonial-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.3);
+            line-height: 1.2;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .testimonial-author {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary-custom,
+            .btn-secondary-custom {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .features {
+                gap: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .stat-value {
+                font-size: 2.5rem;
+            }
+            
+            .section-title-alt {
+                font-size: 1.75rem;
+            }
+            
+            .testimonial-bg {
+                font-size: 2rem;
+            }
+            
+            .testimonial-text {
+                font-size: 1rem;
+            }
+            
+            .safety-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .footer-links {
+                justify-content: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-menu,
+            .mobile-menu-overlay {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <a href="#" class="navbar-brand">
+                    <div class="logo-icon">
+                        <iconify-icon icon="solar:user-heart-bold"></iconify-icon>
+                    </div>
+                    PADIMATE
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="desktop-nav">
+                    <ul class="desktop-nav-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#needs">Browse Needs</a></li>
+                        <li><a href="#safety">Safety</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                    
+                    <div class="user-section">
+                        <div class="user-avatar" id="userAvatar">
+                            <iconify-icon icon="solar:user-bold" style="color: #ef4444; font-size: 1.25rem;"></iconify-icon>
+                        </div>
+                        
+                        <!-- Profile Dropdown -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-header">
+                                <h4 class="profile-name">John Adeyemi</h4>
+                                <p class="profile-email">john@example.com</p>
+                            </div>
+                            <ul class="dropdown-menu-items">
+                                <li>
+                                    <a href="#profile">
+                                        <iconify-icon icon="solar:user-circle-bold"></iconify-icon>
+                                        My Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#my-needs">
+                                        <iconify-icon icon="solar:heart-bold"></iconify-icon>
+                                        My Needs
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#my-helps">
+                                        <iconify-icon icon="solar:hand-money-bold"></iconify-icon>
+                                        My Helps
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#settings">
+                                        <iconify-icon icon="solar:settings-bold"></iconify-icon>
+                                        Settings
+                                    </a>
+                                </li>
+                                <li class="separator"></li>
+                                <li>
+                                    <a href="#logout" class="logout">
+                                        <iconify-icon icon="solar:logout-2-bold"></iconify-icon>
+                                        Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="d-flex align-items-center gap-3">
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <!-- Mobile User Avatar -->
+                    <div class="user-avatar d-lg-none" id="mobileUserAvatar">
+                        <iconify-icon icon="solar:user-bold" style="color: #ef4444; font-size: 1.25rem;"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span style="font-weight: 700; color: var(--primary-navy); font-size: 1.25rem;">Menu</span>
+            <button class="mobile-menu-close" id="menuClose">
+                <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+            </button>
+        </div>
+        <ul class="mobile-menu-items">
+            <li>
+                <a href="#about">
+                    <iconify-icon icon="solar:info-circle-bold"></iconify-icon>
+                    About Us
+                </a>
+            </li>
+            <li>
+                <a href="#how-it-works">
+                    <iconify-icon icon="solar:settings-bold"></iconify-icon>
+                    How it Works
+                </a>
+            </li>
+            <li>
+                <a href="#needs">
+                    <iconify-icon icon="solar:heart-bold"></iconify-icon>
+                    Browse Needs
+                </a>
+            </li>
+            <li>
+                <a href="#safety">
+                    <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+                    Safety
+                </a>
+            </li>
+            <li>
+                <a href="#contact">
+                    <iconify-icon icon="solar:phone-bold"></iconify-icon>
+                    Contact
+                </a>
+            </li>
+            <li class="separator"></li>
+            <li>
+                <a href="#profile">
+                    <iconify-icon icon="solar:user-circle-bold"></iconify-icon>
+                    My Profile
+                </a>
+            </li>
+            <li>
+                <a href="#logout">
+                    <iconify-icon icon="solar:logout-2-bold"></iconify-icon>
+                    Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="text-center">
+                <div class="badge-tag">
+                    <iconify-icon icon="solar:flag-bold" style="font-size: 1rem;"></iconify-icon>
+                    NIGERIA'S SUPPORT NETWORK
+                </div>
+                
+                <h1 class="hero-title">
+                    Whatever you're<br>
+                    <span class="highlight">going through</span>,<br>
+                    someone's<br>
+                    been there
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Ask for help. Offer help. Padimate connects Nigerians with real solutions through the power of community and mutual support.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="#browse" class="btn-primary-custom">
+                        Browse Help Requests
+                        <iconify-icon icon="solar:arrow-right-linear" style="font-size: 1.25rem;"></iconify-icon>
+                    </a>
+                    <a href="#post" class="btn-secondary-custom">
+                        Post Your Need
+                    </a>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <iconify-icon icon="solar:shield-check-bold-duotone" class="feature-icon"></iconify-icon>
+                        <span class="feature-text">Secure</span>
+                    </div>
+                    <div class="feature-item">
+                        <iconify-icon icon="solar:heart-bold-duotone" class="feature-icon"></iconify-icon>
+                        <span class="feature-text">Empathetic</span>
+                    </div>
+                    <div class="feature-item">
+                        <iconify-icon icon="solar:map-point-bold-duotone" class="feature-icon"></iconify-icon>
+                        <span class="feature-text">Local</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Live Needs Section -->
+    <section class="live-needs-section">
+        <div class="container">
+            <h2 class="section-title">Live Needs Right Now 🔥</h2>
+            
+            <div class="row g-4">
+                <!-- Need Card 1 - Medical -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="need-card">
+                        <div class="need-header">
+                            <div class="need-icon medical">
+                                <iconify-icon icon="solar:health-bold"></iconify-icon>
+                            </div>
+                            <span class="verified-badge">VERIFIED</span>
+                        </div>
+                        
+                        <h3 class="need-title">Need ₦8,000 for malaria meds today</h3>
+                        <p class="need-category">Medical Support • Urgent</p>
+                        
+                        <div class="progress-section">
+                            <div class="progress-info">
+                                <span class="amount-raised">₦3,500 <span class="text-muted">raised</span></span>
+                                <span class="percentage">43.7%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 43.7%"></div>
+                            </div>
+                            <p class="goal-text">Goal: ₦8,000</p>
+                        </div>
+                        
+                        <button class="btn-help-now">
+                            Help Now
+                            <iconify-icon icon="solar:hand-heart-bold"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Need Card 2 - Advice -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="need-card">
+                        <div class="need-header">
+                            <div class="need-icon advice">
+                                <iconify-icon icon="solar:home-bold"></iconify-icon>
+                            </div>
+                            <span class="active-badge">Active Advice</span>
+                        </div>
+                        
+                        <h3 class="need-title">Advice: First apartment in Lagos</h3>
+                        <p class="need-category">Housing • Information</p>
+                        
+                        <div class="need-image">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=400&fit=crop" alt="Lagos skyline">
+                        </div>
+                        
+                        <div class="need-footer">
+                            <div class="replies">
+                                <iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon>
+                                12 replies
+                            </div>
+                            <a href="#" class="join-thread">
+                                Join Thread
+                                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Need Card 3 - Empathy -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="need-card">
+                        <div class="need-header">
+                            <div class="need-icon empathy">
+                                <iconify-icon icon="solar:heart-bold"></iconify-icon>
+                            </div>
+                            <span class="empathy-badge">Empathy</span>
+                        </div>
+                        
+                        <h3 class="need-title">Feeling overwhelmed as a new parent</h3>
+                        <p class="need-quote">"The nights are long and I'm struggling with the isolation of being home alone with the baby all day in Abuja. Just need some kind words..."</p>
+                        
+                        <div class="support-info">
+                            <iconify-icon icon="solar:like-bold" style="color: #10b981; font-size: 1.25rem;"></iconify-icon>
+                            <span class="support-count">8 supportive clicks</span>
+                        </div>
+                        
+                        <button class="btn-send-hug">
+                            Send Hug
+                            <iconify-icon icon="solar:heart-bold"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#all-needs" class="btn-see-more">
+                    See 47 more needs
+                    <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Community Stats -->
+    <section class="community-stats">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="stats-title">Community Resilience</h2>
+                    <p class="stats-subtitle">Built by Nigerians, for Nigerians. Real-time support that bypasses traditional barriers.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">₦2.4M</div>
+                            <div class="stat-label">RAISED TODAY</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1,204</div>
+                            <div class="stat-label">ACTIVE HELPS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title-alt">Simple steps to get the <span class="highlight-orange">support you need</span></h2>
+                <p class="section-subtitle">Our community is built on mutual support and trust. We've made the process simple, secure, and uniquely Nigerian.</p>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon-box pink">
+                            <iconify-icon icon="solar:document-text-bold"></iconify-icon>
+                        </div>
+                        <h3 class="step-title">Post Your Need</h3>
+                        <p class="step-description">Share what you're looking for, whether it's career advice or urgent community assistance.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon-box purple">
+                            <iconify-icon icon="solar:eye-bold"></iconify-icon>
+                        </div>
+                        <h3 class="step-title">Community Sees & Helps</h3>
+                        <p class="step-description">Our verified network of Nigerians reviews your request and offers their expertise or resources.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon-box green">
+                            <iconify-icon icon="solar:hand-shake-bold"></iconify-icon>
+                        </div>
+                        <h3 class="step-title">Get Support</h3>
+                        <p class="step-description">Receive the help you need and build lasting connections within the Padimate family.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mb-5">
+                <p class="cta-text">Start with advice, connections, or urgent help</p>
+                <button class="btn-post-need">Post Your Need Now</button>
+            </div>
+            
+            <div class="trust-badges">
+                <span class="badge-item">VERIFIED COMMUNITY</span>
+                <span class="badge-separator">•</span>
+                <span class="badge-item">SECURE PLATFORM</span>
+                <span class="badge-separator">•</span>
+                <span class="badge-item">NIGERIAN CENTRIC</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Data Safety Section -->
+    <section class="data-safety">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2 class="safety-title">Your data is safe with us.</h2>
+                    <p class="safety-description">We use end-to-end encryption and a strict verification process to ensure every "mate" in our community is real and helpful. Your privacy is our priority while fostering connection.</p>
+                    
+                    <div class="safety-features">
+                        <div class="safety-feature">
+                            <iconify-icon icon="solar:check-circle-bold" style="color: #10b981; font-size: 1.5rem;"></iconify-icon>
+                            <span>Verified Identity Check</span>
+                        </div>
+                        <div class="safety-feature">
+                            <iconify-icon icon="solar:check-circle-bold" style="color: #10b981; font-size: 1.5rem;"></iconify-icon>
+                            <span>Private Messaging Security</span>
+                        </div>
+                        <div class="safety-feature">
+                            <iconify-icon icon="solar:check-circle-bold" style="color: #10b981; font-size: 1.5rem;"></iconify-icon>
+                            <span>24/7 Community Moderation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="testimonial-card">
+                        <div class="testimonial-bg">COMMUNITY<br>COLLABORATION<br>WORK</div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">"I found my first job through a mate I met here. The support is real."</p>
+                            <p class="testimonial-author">- Tunde S.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Join <span class="highlight-orange">2,000+</span> Nigerians helping each other</h2>
+                <p class="cta-subtitle">Be part of a trusted community where shared experiences build a stronger future. Secure your spot in the movement.</p>
+                
+                <form class="email-signup-form">
+                    <div class="email-input-wrapper">
+                        <iconify-icon icon="solar:letter-bold" class="email-icon"></iconify-icon>
+                        <input type="email" placeholder="Your email address" class="email-input" required>
+                        <button type="submit" class="btn-get-access">Get Early Access</button>
+                    </div>
+                    <p class="privacy-note">No spam, ever. Only community updates.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer-enhanced">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Brand Column -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <a href="#" class="footer-logo">
+                            <div class="logo-icon">
+                                <iconify-icon icon="solar:user-heart-bold"></iconify-icon>
+                            </div>
+                            Padimate
+                        </a>
+                        <p class="footer-tagline">Connecting Nigerians through trust, support, and collective growth.</p>
+                    </div>
+                </div>
+                
+                <!-- Explore Column -->
+                <div class="col-lg-2 col-md-6">
+                    <h3 class="footer-heading">Explore</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#safety">Safety Center</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support Column -->
+                <div class="col-lg-2 col-md-6">
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Follow Us Column -->
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="footer-heading">Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Twitter">
+                            <iconify-icon icon="solar:share-bold"></iconify-icon>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <iconify-icon icon="solar:camera-bold"></iconify-icon>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Website">
+                            <iconify-icon icon="solar:global-bold"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="copyright-text">
+                    © 2024 Padimate. Built with 
+                    <iconify-icon icon="solar:heart-bold" style="color: #ef4444; vertical-align: middle;"></iconify-icon> 
+                    for the community.
+                </p>
+                <div class="language-selector">
+                    <span class="flag">🇳🇬</span>
+                    <span class="language">Nigeria</span>
+                    <span class="separator">|</span>
+                    <span class="language">English</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Mobile Menu Script -->
+    <script>
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        
+        function openMenu() {
+            menuToggle.classList.add('active');
+            mobileMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            closeProfileDropdown(); // Close profile dropdown if open
+        }
+        
+        function closeMenu() {
+            menuToggle.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        menuToggle.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        
+        // Close menu when clicking on a link
+        const menuLinks = document.querySelectorAll('.mobile-menu-items a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+        
+        // Profile dropdown functionality
+        const userAvatar = document.getElementById('userAvatar');
+        const mobileUserAvatar = document.getElementById('mobileUserAvatar');
+        const profileDropdown = document.getElementById('profileDropdown');
+        
+        function toggleProfileDropdown() {
+            profileDropdown.classList.toggle('active');
+            closeMenu(); // Close mobile menu if open
+        }
+        
+        function closeProfileDropdown() {
+            profileDropdown.classList.remove('active');
+        }
+        
+        // Open dropdown when clicking on desktop avatar
+        userAvatar.addEventListener('click', toggleProfileDropdown);
+        
+        // Open mobile menu profile section when clicking on mobile avatar
+        mobileUserAvatar.addEventListener('click', openMenu);
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!userAvatar.contains(event.target) && !profileDropdown.contains(event.target)) {
+                closeProfileDropdown();
+            }
+        });
+        
+        // Close dropdown when clicking on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeProfileDropdown();
+                closeMenu();
+            }
+        });
+    </script>
+</body>
+</html>
